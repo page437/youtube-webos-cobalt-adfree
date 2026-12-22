@@ -48,6 +48,8 @@ static_library("starboard_platform") {
     "window_get_platform_handle.cc",
     "window_get_size.cc",
     "window_internal.h",
+    "ytaf_frame_capture.cc",
+    "ytaf_frame_capture.h",
     "ytaf_audio_gain.h",
     # Retain empty certification symbols required by shared/deviceauth/deviceauth_internal.cc.
     "//starboard/linux/x64x11/public_system_properties.cc",

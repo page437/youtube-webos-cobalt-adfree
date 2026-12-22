@@ -7,6 +7,9 @@ import { readTvInformation } from '../src/tv-information.mjs';
 import { applyNonDolbyGain, normalizeNonDolbyGain, NON_DOLBY_GAIN_KEY, stepNonDolbyGain } from '../src/non-dolby-gain.mjs';
 import { normalizeBlueBindings, changeBlueBinding, applyBlueBindings } from '../src/blue-bindings.mjs';
 import {
+  REMOTE_ACTIONS, REMOTE_KEYS, normalizeRemoteBindings, setRemoteBinding, remoteKeyForEvent
+} from '../src/remote-keys.mjs';
+import {
   normalizeOnScreenClockMode,
   normalizeOnScreenClockPosition,
   normalizeOnScreenClockFormat
@@ -241,6 +244,8 @@ function renderUiForLocale(navigatorLanguages, initialQualityPreference = 'auto'
     readTvInformation,
     applyNonDolbyGain, normalizeNonDolbyGain, NON_DOLBY_GAIN_KEY, stepNonDolbyGain,
     normalizeBlueBindings, changeBlueBinding, applyBlueBindings,
+    REMOTE_ACTIONS, REMOTE_KEYS, normalizeRemoteBindings, setRemoteBinding, remoteKeyForEvent,
+    toggleFreezeFrame: () => false, isFreezeActive: () => false, endFreeze: () => {},
     normalizeOnScreenClockMode,
     normalizeOnScreenClockPosition,
     normalizeOnScreenClockFormat,

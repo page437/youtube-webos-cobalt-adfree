@@ -19,8 +19,25 @@ const defaultConfig = {
   enableAutoSubtitles: false,
   qualityPreference: 'auto',
   nonDolbyGainPercent: 70,
-  blueVisualizerGesture: 1,
-  blueScreenOffGesture: 2,
+  // This build routes the native gestures to the RED key: one press turns the
+  // screen off, holding it starts the visualizer.
+  blueVisualizerGesture: 3,
+  blueScreenOffGesture: 1,
+  // Assignable keys (BLUE, YELLOW, 0-9); see remote-keys.mjs.
+  remoteKeyBindings: {
+    blue: 'freezeFrame',
+    yellow: 'none',
+    digit0: 'subtitles',
+    digit1: 'speedDown',
+    digit2: 'none',
+    digit3: 'speedUp',
+    digit4: 'none',
+    digit5: 'none',
+    digit6: 'none',
+    digit7: 'none',
+    digit8: 'none',
+    digit9: 'none'
+  },
   disableAv1: false,
   oledBlackTheme: false,
   hideEndscreenCards: false,

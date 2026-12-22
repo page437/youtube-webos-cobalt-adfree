@@ -283,8 +283,12 @@ void ProcessBackgroundDeadline() {
   }
 }
 
+// The gesture key is RED in this fork (Screen Off / visualizer); BLUE goes to
+// the web app like any other key, where it can be bound in the GREEN menu.
+constexpr SbKey kBackgroundGestureKey = kSbKeyRed;
+
 bool HandleBackgroundBlue(const SDL_KeyboardEvent& key) {
-  if (SdlKeyToSbKey(key.keysym) != kSbKeyBlue) return false;
+  if (SdlKeyToSbKey(key.keysym) != kBackgroundGestureKey) return false;
   const bool off = background_panel.load() == PanelState::kOff ||
                    BackgroundAudioBlackScreenActive();
   if (key.type == SDL_KEYDOWN) {

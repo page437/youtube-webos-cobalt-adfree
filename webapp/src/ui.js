@@ -11,10 +11,15 @@ import { choiceTools } from './choiceTools.js';
 import { normalizeBlueBindings, changeBlueBinding, applyBlueBindings } from './blue-bindings.mjs';
 import { text as languageText } from './languages/index.js';
 import { sponsorBlockCategoryColors } from './sponsorblock-categories.js';
+import { toggleSubtitles } from './subtitle-shortcut.js';
 import {
-  isSubtitleShortcut,
-  toggleSubtitles
-} from './subtitle-shortcut.js';
+  REMOTE_ACTIONS,
+  REMOTE_KEYS,
+  normalizeRemoteBindings,
+  setRemoteBinding,
+  remoteKeyForEvent
+} from './remote-keys.mjs';
+import { toggleFreezeFrame, isFreezeActive, endFreeze } from './freeze-frame.mjs';
 import { createSettingsHeader } from './ui-header.mjs';
 import { readTvInformation } from './tv-information.mjs';
 import { applyNonDolbyGain, normalizeNonDolbyGain, NON_DOLBY_GAIN_KEY, stepNonDolbyGain } from './non-dolby-gain.mjs';
@@ -52,6 +57,49 @@ export function userScriptStartUI() {
   let directionMoveFrame = null;
   let heldActivationControl = null;
   let heldBack = false;
+  let heldFreezeBack = false;
+  let remoteBindings = normalizeRemoteBindings(configRead('remoteKeyBindings'));
+  // Keys whose press ran an action; their repeats and release are consumed.
+  const remoteHeld = {};
+
+  function isPlayerPage() {
+    const body = document.body;
+    return Boolean(body && (body.classList.contains('WEB_PAGE_TYPE_WATCH') ||
+      body.classList.contains('WEB_PAGE_TYPE_SHORTS')));
+  }
+
+  /** Runs a remote-key action; true if it applied (the key is then consumed). */
+  function runRemoteAction(action) {
+    switch (action) {
+      case 'freezeFrame':
+        if (!toggleFreezeFrame()) {
+          showNotification(text('freezeNoVideo'), 2000, 'yellow');
+        } else if (isFreezeActive()) {
+          showNotification(text('freezeOn'), 2500, 'green');
+        }
+        return true;
+      case 'speedDown':
+        return adjustPlaybackRate(-1);
+      case 'speedUp':
+        return adjustPlaybackRate(1);
+      case 'subtitles':
+        if (!isPlayerPage()) return false;
+        return toggleSubtitles((state, trackName) => {
+          const messageKey = {
+            on: 'subtitleOn',
+            off: 'subtitleOff',
+            unavailable: 'subtitleUnavailable'
+          }[state];
+          let message = text(messageKey || 'subtitleUnavailable');
+          if (state === 'on' && trackName) {
+            message += ` (${trackName})`;
+          }
+          showNotification(message, 1800, 'green');
+        });
+      default:
+        return false;
+    }
+  }
 
   function getDirectionFromEvent(evt) {
     const key = (evt.key || '').toLowerCase();
@@ -81,15 +129,6 @@ export function userScriptStartUI() {
   function isGreenKey(evt) {
     const keyCode = getRemoteKeyCode(evt);
     return keyCode === 404 || keyCode === 172;
-  }
-
-  function getPlaybackRateShortcut(evt) {
-    const keyCode = getRemoteKeyCode(evt);
-    const key = evt.key || '';
-
-    if (key === '1' || evt.code === 'Digit1' || keyCode === 49) return -1;
-    if (key === '3' || evt.code === 'Digit3' || keyCode === 51) return 1;
-    return 0;
   }
 
   // Do not steal numeric input from Cobalt dialogs (e.g. parental PIN).
@@ -823,8 +862,23 @@ export function userScriptStartUI() {
     addInfo('remote', text('menuBlueLong'), text('menuVisualizer'));
   }
   addInfo('remote', '← / →', text('menuVisualizerStyles'));
-  addInfo('remote', '1 / 3', text('menuSpeedShortcut'));
-  addInfo('remote', '0', text('menuSubtitleShortcut'));
+  // One selector per assignable key; OK cycles through the actions.
+  const remoteActionOptions = REMOTE_ACTIONS.map((action) => ({
+    value: action,
+    label: text('remoteAction_' + action)
+  }));
+  REMOTE_KEYS.forEach((key) => {
+    const label = key.digit
+      ? text('remoteKeyDigit').replace('{n}', key.id.slice(5))
+      : text('remoteKey_' + key.id);
+    pages.remote.appendChild(choiceTools.add(
+      '__remote_key_' + key.id, label, remoteBindings[key.id], remoteActionOptions,
+      (action) => {
+        remoteBindings = setRemoteBinding(remoteBindings, key.id, action);
+        configWrite('remoteKeyBindings', remoteBindings);
+      }
+    ));
+  });
   const tvInfo = readTvInformation(
     window.navigator && window.navigator.userAgent,
     window.screen,
@@ -1066,6 +1120,18 @@ export function userScriptStartUI() {
       evt.which === 32;
 
     const isBackKey = evt.key === 'Escape' || evt.keyCode === 27 || evt.keyCode === 461 || evt.keyCode === 8;
+    // Back ends the freeze frame instead of leaving the video.
+    if (isBackKey && !menuOpen && (isFreezeActive() || heldFreezeBack)) {
+      evt.preventDefault();
+      evt.stopPropagation();
+      if (evt.type === 'keydown') {
+        heldFreezeBack = true;
+        endFreeze();
+      } else if (evt.type === 'keyup') {
+        heldFreezeBack = false;
+      }
+      return false;
+    }
     if (isBackKey && (menuOpen || heldBack)) {
       evt.preventDefault();
       evt.stopPropagation();
@@ -1181,6 +1247,8 @@ export function userScriptStartUI() {
       if (evt.type === 'keydown' && !evt.repeat && now - lastGreenKeyAt > 350) {
         lastGreenKeyAt = now;
         if (!isContainerOpen()) {
+          // The freeze frame would hide what the menu changes.
+          endFreeze();
           openContainer();
         } else {
           closeContainer();
@@ -1189,40 +1257,36 @@ export function userScriptStartUI() {
       return false;
     }
 
+    // User-assigned remote keys (GREEN -> Remote control).
+    const remoteKey = menuOpen ? null : remoteKeyForEvent(evt);
+    const remoteAction = remoteKey ? remoteBindings[remoteKey.id] : 'none';
     if (
-      !menuOpen &&
-      isSubtitleShortcut(evt) &&
-      toggleSubtitles((state, trackName) => {
-        const messageKey = {
-          on: 'subtitleOn',
-          off: 'subtitleOff',
-          unavailable: 'subtitleUnavailable'
-        }[state];
-        let message = text(messageKey || 'subtitleUnavailable');
-        if (state === 'on' && trackName) {
-          message += ` (${trackName})`;
-        }
-        showNotification(message, 1800, 'green');
-      })
+      remoteAction !== 'none' &&
+      !(remoteKey.digit && isNumericInputContext(evt))
     ) {
-      evt.preventDefault();
-      evt.stopPropagation();
-      return false;
+      if (evt.type === 'keydown') {
+        if (!evt.repeat && !remoteHeld[remoteKey.id]) {
+          remoteHeld[remoteKey.id] = runRemoteAction(remoteAction);
+        }
+      } else if (evt.type === 'keyup') {
+        const held = remoteHeld[remoteKey.id];
+        delete remoteHeld[remoteKey.id];
+        if (held) {
+          evt.preventDefault();
+          evt.stopPropagation();
+          return false;
+        }
+      }
+      // A handled press owns its repeats, keypress and release; an unhandled
+      // one (e.g. 0 outside the player) goes on to YouTube.
+      if (remoteHeld[remoteKey.id]) {
+        evt.preventDefault();
+        evt.stopPropagation();
+        return false;
+      }
     }
 
-    const playbackRateShortcut = getPlaybackRateShortcut(evt);
     if (
-      evt.type === 'keydown' &&
-      !evt.repeat &&
-      !menuOpen &&
-      playbackRateShortcut !== 0 &&
-      !isNumericInputContext(evt) &&
-      adjustPlaybackRate(playbackRateShortcut)
-    ) {
-      evt.preventDefault();
-      evt.stopPropagation();
-      return false;
-    } else if (
       evt.type === 'keydown' &&
       evt.charCode == 0 &&
       evt.keyCode == 187
