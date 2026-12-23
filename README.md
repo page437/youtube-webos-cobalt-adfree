@@ -8,6 +8,8 @@ Unofficial Cobalt-based YouTube modification for LG webOS TVs with ad blocking a
 
 **v3.0.0** is the first stable release based on **Cobalt 25 LTS (25.lts.60) / Starboard 14**, featuring native Dolby audio passthrough, improved HDR playback, a redesigned GPU-accelerated audio visualizer and customizable remote control gestures. Press **GREEN** on your LG remote to open settings.
 
+> This fork adds a screen-off key (RED) and a true freeze frame (BLUE) — created with [claude.ai](https://claude.ai) by page437. Based on [RF1705/youtube-webos-cobalt-adfree](https://github.com/RF1705/youtube-webos-cobalt-adfree).
+
 > This project is unofficial and is not affiliated with YouTube, Google, LG or webOS.
 
 ![YouTube webOS Cobalt AdFree settings](docs/images/settings.webp)

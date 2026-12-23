@@ -886,6 +886,8 @@ export function userScriptStartUI() {
   );
   const unknown = text('menuUnknown');
   addInfo('information', text('menuVersion'), appVersion || unknown);
+  addInfo('information', 'Fork', 'created with claude.ai by page437');
+  addInfo('information', 'Original', 'RF1705/youtube-webos-cobalt-adfree');
   addInfo('information', text('menuPlatform'), 'LG webOS');
   addInfo('information', text('menuTvModel'), tvInfo.model || unknown);
   addInfo('information', text('menuWebosVersion'), tvInfo.webos || unknown);
