@@ -578,6 +578,14 @@ export function userScriptStartUI() {
   );
   pages.playback.appendChild(
     checkboxTools.add(
+      '__hide_still_watching',
+      text('hideStillWatching'),
+      configRead('hideStillWatching'),
+      callbackConfig('hideStillWatching')
+    )
+  );
+  pages.playback.appendChild(
+    checkboxTools.add(
       '__disable_av1',
       text('disableAv1'),
       configRead('disableAv1'),

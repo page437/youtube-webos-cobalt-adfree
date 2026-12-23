@@ -166,6 +166,7 @@ function renderUiForLocale(navigatorLanguages, initialQualityPreference = 'auto'
     enableDeArrowThumbnails: true,
     hideYouTubeLogo: false,
     enableAutoSubtitles: false,
+    hideStillWatching: true,
     enableReturnYouTubeDislike: true,
     enableShorts: true,
     oledBlackTheme: false,
@@ -421,6 +422,8 @@ test('remote navigation switches pages, enters controls, remembers focus and res
   assert.equal(ui.getConfig('enableAutoSubtitles'), false);
   ui.key('Enter', 13);
   assert.equal(ui.getConfig('enableAutoSubtitles'), true);
+  ui.key('ArrowDown', 40);
+  assert.equal(ui.active().id, '__hide_still_watching');
   ui.key('ArrowDown', 40);
   assert.equal(ui.active().id, '__disable_av1');
   ui.key('ArrowDown', 40);

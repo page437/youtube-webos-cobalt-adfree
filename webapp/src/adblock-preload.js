@@ -14,6 +14,10 @@ import {
   stripEndscreenCards
 } from './endscreen-cards-block.mjs';
 import {
+  HIDE_STILL_WATCHING_CONFIG_KEY,
+  stripStillWatching
+} from './still-watching-block.mjs';
+import {
   isBrowseResponse,
   isGuideResponse,
   stripShortsFromBrowseResponse
@@ -264,6 +268,12 @@ if (!window.__ytafPreloadExecuted) {
           stripEndscreenCards(value)
         ) {
           console.log('[ytaf preload] Removed endscreen cards');
+        }
+        if (
+          Boolean(configRead(HIDE_STILL_WATCHING_CONFIG_KEY)) &&
+          stripStillWatching(value)
+        ) {
+          console.log('[ytaf preload] Removed the still-watching question');
         }
 
         if (typeof window.__ytafDeArrowResponse === 'function' && configRead('enableDeArrow')) {

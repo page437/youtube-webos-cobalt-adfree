@@ -9,6 +9,7 @@ import {
   HIDE_ENDSCREEN_CARDS_CONFIG_KEY,
   stripEndscreenCards
 } from '../src/endscreen-cards-block.mjs';
+import * as stillWatching from '../src/still-watching-block.mjs';
 
 const source = readFileSync(new URL('../src/adblock-preload.js', import.meta.url), 'utf8');
 const normal = { tileRenderer: { onSelectCommand: { watchEndpoint: { videoId: 'normal' } } } };
@@ -23,6 +24,7 @@ function parser(enabled = false, downstream = false) {
     stripSponsoredQrCodePopups,
     HIDE_ENDSCREEN_CARDS_CONFIG_KEY,
     stripEndscreenCards,
+    ...stillWatching,
     configRead: (key) => key === 'enableShorts' ? enabled : key === 'enableAdBlock',
     document: { querySelector: () => null },
     window: {},

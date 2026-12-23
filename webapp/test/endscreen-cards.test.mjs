@@ -10,6 +10,7 @@ import {
   HIDE_ENDSCREEN_CARDS_CONFIG_KEY,
   stripEndscreenCards
 } from '../src/endscreen-cards-block.mjs';
+import * as stillWatching from '../src/still-watching-block.mjs';
 import {
   HIDE_ENDSCREEN_CARDS_CLASS,
   applyHideEndscreenCards,
@@ -130,6 +131,7 @@ function createPreloadParser(configOverrides = {}) {
     stripSponsoredQrCodePopups,
     HIDE_ENDSCREEN_CARDS_CONFIG_KEY,
     stripEndscreenCards,
+    ...stillWatching,
     configRead: (key) => config[key],
     document: { querySelector: () => null },
     window: {},

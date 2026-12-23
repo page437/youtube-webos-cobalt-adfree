@@ -48,6 +48,7 @@ export default {
     startupPageSubscriptions: 'Abos',
     startupPageShorts: 'Shorts',
     startupPageLibrary: 'Mediathek',
+    hideStillWatching: 'Nachfrage „Schaust du noch zu?“ ausblenden',
     autoLogin: 'Kontoauswahl automatisch überspringen',
     sponsorblock: 'SponsorBlock aktivieren',
     ryd: 'Dislike-Zahlen anzeigen',

@@ -48,6 +48,7 @@ export default {
     startupPageSubscriptions: 'Subscriptions',
     startupPageShorts: 'Shorts',
     startupPageLibrary: 'Library',
+    hideStillWatching: 'Hide the “Still watching?” prompt',
     autoLogin: 'Automatically skip account selection',
     sponsorblock: 'Enable SponsorBlock',
     ryd: 'Show dislike counts',

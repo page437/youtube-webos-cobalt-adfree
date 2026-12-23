@@ -41,6 +41,7 @@ const defaultConfig = {
   disableAv1: false,
   oledBlackTheme: false,
   hideEndscreenCards: false,
+  hideStillWatching: true,
   enableDeArrow: false,
   enableDeArrowTitles: true,
   enableDeArrowThumbnails: true,

@@ -49,6 +49,7 @@ export default {
     startupPageSubscriptions: 'Подписки',
     startupPageShorts: 'Shorts',
     startupPageLibrary: 'Библиотека',
+    hideStillWatching: 'Скрывать вопрос «Вы ещё смотрите?»',
     autoLogin: 'Пропускать экран выбора профиля',
     sponsorblock: 'Включить SponsorBlock',
     ryd: 'Показывать счётчик дизлайков',
