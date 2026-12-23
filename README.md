@@ -1,5 +1,7 @@
 # YouTube webOS Cobalt AdFree
 
+> **This is a fork by page437.** This branch matches the original project. The extended version, with a screen-off key (RED) and a freeze frame (BLUE), extended with [claude.ai](https://claude.ai), is in the branch **[`rote-taste-standbild`](https://github.com/page437/youtube-webos-cobalt-adfree/tree/rote-taste-standbild)**. Original: [RF1705/youtube-webos-cobalt-adfree](https://github.com/RF1705/youtube-webos-cobalt-adfree).
+
 [![CI](https://github.com/RF1705/youtube-webos-cobalt-adfree/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RF1705/youtube-webos-cobalt-adfree/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/RF1705/youtube-webos-cobalt-adfree?label=latest%20release)](https://github.com/RF1705/youtube-webos-cobalt-adfree/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/RF1705/youtube-webos-cobalt-adfree/total?label=downloads)](https://github.com/RF1705/youtube-webos-cobalt-adfree/releases)
