@@ -129,6 +129,13 @@ if [[ "$bundled_aac" == 1 ]]; then
   cp "$build_dir/lib/libfdk-aac.so" "$package_root/lib/libfdk-aac.so"
   cp "$build_dir/lib/fdk-aac-build.txt" "$package_root/lib/fdk-aac-build.txt"
 fi
+# Optional: without the helper the freeze frame uses the TV's screen capture.
+freeze_frame_dir="${FREEZE_FRAME_DIR:-}"
+if [[ -n "$freeze_frame_dir" ]]; then
+  cp "$freeze_frame_dir/ytaf-freeze-frame" "$package_root/ytaf-freeze-frame"
+  cp "$freeze_frame_dir/lib/libjpeg.so.8" "$package_root/lib/libjpeg.so.8"
+  chmod 755 "$package_root/ytaf-freeze-frame"
+fi
 for icon in icon.png mediumLargeIcon.png largeIcon.png extraLargeIcon.png; do
   cp "$repo_root/assets/$icon" "$package_root/$icon"
 done

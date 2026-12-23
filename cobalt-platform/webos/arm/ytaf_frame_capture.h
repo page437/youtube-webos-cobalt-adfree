@@ -7,9 +7,10 @@ namespace starboard {
 namespace shared {
 namespace webos {
 
-// Freeze frame: grabs the current video frame (the video plane alone when
-// the TV allows it, else the whole panel) through the TV capture service
-// (com.webos.service.capture/executeOneShot) and returns it as
+// Freeze frame: grabs the current video frame and returns it. The packaged
+// ytaf-freeze-frame helper delivers it unprocessed at 1080p; without the helper
+// or the Homebrew Channel the TV capture service
+// (com.webos.service.capture/executeOneShot) is used. The result is
 // "data:image/jpeg;base64,...". The page cannot read the
 // hardware video plane itself, so this is the only way to get the frame.
 // Blocks the caller for at most a few seconds; returns "" on any failure.

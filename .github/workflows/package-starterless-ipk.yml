@@ -245,6 +245,9 @@ jobs:
           cp -L "$libstdcpp_link" "$runtime_libs/libstdc++.so.6"
           cp -L "$libgcc_link" "$runtime_libs/libgcc_s.so.1"
           cp -L "$libatomic_link" "$runtime_libs/libatomic.so.1"
+          sdk="$sdk_extract/arm-webos-linux-gnueabi_sdk-buildroot"
+          "$sdk/relocate-sdk.sh"
+          bash scripts/build-freeze-frame.sh "$sdk" "$RUNNER_TEMP/freeze-frame"
 
       - name: Package TV and projector IPKs
         id: package
@@ -253,6 +256,7 @@ jobs:
           COBALT_RUNTIME_DIR: ${{ github.workspace }}/starterless-cobalt/lib
           WEBAPP_OUTPUT_DIR: ${{ github.workspace }}/webapp/output
           COBALT_PACKAGE_OUTPUT_DIR: ${{ github.workspace }}/output
+          FREEZE_FRAME_DIR: ${{ runner.temp }}/freeze-frame
         shell: bash
         run: |
           set -euo pipefail

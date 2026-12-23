@@ -15,6 +15,10 @@ license texts below are shipped alongside the executable at content/licenses/.
   GNU GPL version 3 plus GCC Runtime Library Exception version 3.1,
   subject to the per-file upstream licensing notices
   (GPL-3.0.txt, GCC-exception-3.1.txt).
+* Optional ytaf-freeze-frame helper: project code, BSD-3-Clause
+  (BSD-3-Clause.txt). It uses libjpeg.so.8 from libjpeg-turbo
+  (https://libjpeg-turbo.org/), IJG and BSD-style licenses. This software is
+  based in part on the work of the Independent JPEG Group.
 * Optional libfdk-aac.so: preserve the runtime's original
   content/licenses/fdk-aac.txt and the associated build metadata.
 
