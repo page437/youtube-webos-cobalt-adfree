@@ -2,6 +2,17 @@
 
 > **This is a fork**, extended with [claude.ai](https://claude.ai) by page437. The app itself is the work of [RF1705/youtube-webos-cobalt-adfree](https://github.com/RF1705/youtube-webos-cobalt-adfree) and its contributors.
 
+## Neue Funktionen in dieser Fassung
+
+| Taste | Funktion |
+| --- | --- |
+| **Rot** (drücken) | Bildschirm aus, der Ton läuft weiter |
+| **Rot** (mindestens 0,7 Sekunden halten und loslassen) | Audio-Visualizer |
+| **Blau** | Standbild: Das Bild bleibt stehen, der Ton läuft weiter. Blau oder Zurück beendet es |
+| **Gelb, 0–9** | frei belegbar: Standbild, langsamer, schneller, Untertitel oder nichts (Standard: 0 Untertitel, 1 langsamer, 3 schneller) |
+
+Die Tasten änderst du im grünen Menü unter „Fernbedienung“. Dort steht auch die installierte Version.
+
 ## What this fork adds
 
 | Remote key | Action |
