@@ -1,6 +1,43 @@
 # YouTube webOS Cobalt AdFree
 
-> **This is a fork by page437.** This branch matches the original project. The extended version, with a screen-off key (RED) and a freeze frame (BLUE), extended with [claude.ai](https://claude.ai), is in the branch **[`rote-taste-standbild`](https://github.com/page437/youtube-webos-cobalt-adfree/tree/rote-taste-standbild)**. Original: [RF1705/youtube-webos-cobalt-adfree](https://github.com/RF1705/youtube-webos-cobalt-adfree).
+> **This is a fork**, extended with [claude.ai](https://claude.ai) by page437. The app itself is the work of [RF1705/youtube-webos-cobalt-adfree](https://github.com/RF1705/youtube-webos-cobalt-adfree) and its contributors.
+
+> The additions are in the branch **[`rote-taste-standbild`](https://github.com/page437/youtube-webos-cobalt-adfree/tree/rote-taste-standbild)**. The code in this branch (`main`) matches the original project.
+
+## Neue Funktionen in dieser Fassung
+
+| Taste | Funktion |
+| --- | --- |
+| **Rot** (drücken) | Bildschirm aus, der Ton läuft weiter |
+| **Rot** (mindestens 0,7 Sekunden halten und loslassen) | Audio-Visualizer |
+| **Blau** | Standbild: Das Bild bleibt stehen, der Ton läuft weiter. Blau oder Zurück beendet es |
+| **Gelb, 0–9** | frei belegbar: Standbild, langsamer, schneller, Untertitel oder nichts (Standard: 0 Untertitel, 1 langsamer, 3 schneller) |
+
+Die Tasten änderst du im grünen Menü unter „Fernbedienung“. Dort steht auch die installierte Version.
+
+## What this fork adds
+
+| Remote key | Action |
+| --- | --- |
+| **RED** (press) | Screen off, the sound keeps playing |
+| **RED** (hold at least 700 ms and release) | Audio visualizer |
+| **BLUE** | Freeze frame: the current picture stands still, the sound keeps playing. BLUE or Back ends it |
+| **YELLOW, 0–9** | Free to assign: freeze frame, playback speed − / +, subtitles or no action (default: 0 subtitles, 1 slower, 3 faster) |
+
+- Change the keys in the **GREEN** menu under the remote control section. It also shows the installed version.
+- The freeze frame is the real video picture in up to Full HD, not the thumbnail. It lags slightly behind, because taking it needs about half a second.
+- Full quality needs a rooted TV with [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel). Otherwise the app falls back to a screen capture and finally to the video thumbnail.
+- Used on a webOS 6 TV. Portrait videos have not been tested with the freeze frame.
+
+**Where the original README below differs:** wherever it describes **BLUE** for screen off and visualizer, use **RED** in this fork. A double click has no function by default.
+
+**Getting this version:** there is no ready-made download. The download links, badges and Homebrew repository below belong to the original project and **do not contain these additions**. Build it from the branch [`rote-taste-standbild`](https://github.com/page437/youtube-webos-cobalt-adfree/tree/rote-taste-standbild) with [GitHub Actions](#build-with-github-actions): run both workflows in your own fork and always enter a package version in the second one.
+
+Code of the additions: `native-freeze-frame/`, `cobalt-platform/webos/arm/ytaf_frame_capture.cc`, `webapp/src/freeze-frame.mjs` and `webapp/src/remote-keys.mjs`.
+
+---
+
+## Original project
 
 [![CI](https://github.com/RF1705/youtube-webos-cobalt-adfree/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RF1705/youtube-webos-cobalt-adfree/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/RF1705/youtube-webos-cobalt-adfree?label=latest%20release)](https://github.com/RF1705/youtube-webos-cobalt-adfree/releases/latest)
