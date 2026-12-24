@@ -1,6 +1,6 @@
 # YouTube webOS Cobalt AdFree
 
-> **This is a fork**, extended with [claude.ai](https://claude.ai) by page437. The app itself is the work of [RF1705/youtube-webos-cobalt-adfree](https://github.com/RF1705/youtube-webos-cobalt-adfree) and its contributors.
+> **This is a fork**, extended by page437 with [claude.ai](https://claude.ai). The app itself is the work of [RF1705/youtube-webos-cobalt-adfree](https://github.com/RF1705/youtube-webos-cobalt-adfree) and its contributors.
 
 ## Neue Funktionen in dieser Fassung
 
