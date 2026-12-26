@@ -15,7 +15,7 @@
 
 **Installieren über den Homebrew Channel:** in den Einstellungen „Add repository“ wählen und `https://raw.githubusercontent.com/page437/webos-apps/main/repo.json` eintragen. Diese Fassung ersetzt eine vorhandene YouTube-AdFree-App mit derselben Kennung.
 
-Die Tasten änderst du im grünen Menü unter „Fernbedienung“. Dort steht auch die installierte Version.
+Die Tasten änderst du im grünen Menü unter „Fernbedienung“. Dort steht auch die installierte Version. Vorne steht die Version des Originals, hinter `p437` die eigene: `3.0.1-p437.308` ist also Fassung 3.0.8 auf dem Stand des Originals 3.0.1.
 
 ## What this fork adds
 
@@ -26,7 +26,7 @@ Die Tasten änderst du im grünen Menü unter „Fernbedienung“. Dort steht au
 | **BLUE** | Freeze frame: the current picture stands still, the sound keeps playing. BLUE or Back ends it |
 | **YELLOW, 0–9** | Free to assign: freeze frame, playback speed − / +, subtitles or no action (default: 0 subtitles, 1 slower, 3 faster) |
 
-- Change the keys in the **GREEN** menu under the remote control section. It also shows the installed version.
+- Change the keys in the **GREEN** menu under the remote control section. It also shows the installed version: the version of the original, then `p437` and this fork's own number, for example `3.0.1-p437.308`.
 - The freeze frame is the real video picture in up to Full HD, not the thumbnail. It lags slightly behind, because taking it needs about half a second.
 - Full quality needs a rooted TV with [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel). Otherwise the app falls back to a screen capture and finally to the video thumbnail.
 - YouTube's “Still watching?” prompt is hidden. The playback section of the green menu has a switch for it.

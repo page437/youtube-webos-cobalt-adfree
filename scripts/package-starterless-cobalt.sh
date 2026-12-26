@@ -155,7 +155,7 @@ grep -Fq '__shorts' "$adblock_target/adblockMain.js"
 grep -Fq '__ytafPreloadExecuted' "$adblock_target/adblockPreload.js"
 
 mkdir -p "$output_dir"
-"$ares_package" --no-minify --outdir "$output_dir" "$package_root"
+NODE_OPTIONS="--require \"$repo_root/scripts/ares-version.cjs\"" "$ares_package" --no-minify --outdir "$output_dir" "$package_root"
 
 package_path="$(find "$output_dir" -maxdepth 1 -type f -name "${package_id}_${package_version}_*.ipk" -print -quit)"
 if [[ -z "$package_path" ]]; then
